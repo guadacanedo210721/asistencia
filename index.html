@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECCOBIONICS - Control de Asistencia QR e IA</title>
+    <script>
+      // Early catch and silence of benign HMR WebSocket connection errors
+      window.addEventListener('unhandledrejection', function(e) {
+        var r = e.reason;
+        if (r && (
+          (r.message && (r.message.indexOf('websocket') !== -1 || r.message.indexOf('WebSocket') !== -1 || r.message.indexOf('vite') !== -1)) ||
+          (typeof r === 'string' && (r.indexOf('websocket') !== -1 || r.indexOf('WebSocket') !== -1 || r.indexOf('vite') !== -1 || r.indexOf('WebSocket cerrado') !== -1))
+        )) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+      window.addEventListener('error', function(e) {
+        var m = e.message;
+        if (m && (
+          m.indexOf('websocket') !== -1 || 
+          m.indexOf('WebSocket') !== -1 || 
+          m.indexOf('vite') !== -1 ||
+          m.indexOf('WebSocket cerrado') !== -1
+        )) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      });
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

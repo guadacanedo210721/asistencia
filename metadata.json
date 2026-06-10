@@ -1,0 +1,10 @@
+{
+  "name": "ECCOBIONICS Control de Asistencia",
+  "description": "Sistema multiplataforma de control de asistencia con codigo QR y reconocimiento facial para ECCOBIONICS.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
